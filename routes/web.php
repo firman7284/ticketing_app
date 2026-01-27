@@ -7,8 +7,10 @@ use App\Http\Controllers\User\HomeController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\User\EventController as UserEventController;
 use App\Http\Controllers\User\OrderController;
-use App\Http\Controllers\PaymentTypeController;
-
+use App\Http\Controllers\Admin\PaymentTypeController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\TiketController;
+use App\Http\Controllers\Admin\HistoriesController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Events
@@ -20,10 +22,10 @@ Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.sh
 Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
 
 // Payment
-Route::get('/payment-types', [PaymentTypeController::class, 'index'])->name('payment-types.index');
-Route::post('/payment-types', [PaymentTypeController::class, 'store'])->name('payment-types.store');
-Route::put('/payment-types/{id}', [PaymentTypeController::class, 'update'])->name('payment-types.update');
-Route::delete('/payment-types/{id}', [PaymentTypeController::class, 'destroy'])->name('payment-types.destroy');
+//Route::get('/payment-types', [PaymentTypeController::class, 'index'])->name('payment-types.index');
+//Route::post('/payment-types', [PaymentTypeController::class, 'store'])->name('payment-types.store');
+//Route::put('/payment-types/{id}', [PaymentTypeController::class, 'update'])->name('payment-types.update');
+//Route::delete('/payment-types/{id}', [PaymentTypeController::class, 'destroy'])->name('payment-types.destroy');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -41,10 +43,13 @@ Route::middleware('auth')->group(function () {
     Route::resource('categories', CategoryController::class);
     
     // Event Management
-    Route::resource('events', EventController::class);
+    Route::resource('events', AdminEventController::class);
 
     // Tiket Management 
     Route::resource('tickets', TiketController::class);
+
+    // Tipe Pembayaran
+    Route::resource('payment_types', PaymentTypeController::class);
 
     // Histories
     Route::get('/histories', [HistoriesController::class, 'index'])->name('histories.index');

@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use App\Models\PaymentType;
 use Illuminate\Http\Request;
 
@@ -10,7 +11,7 @@ class PaymentTypeController extends Controller
     public function index()
     {
         $paymentTypes = PaymentType::all();
-        return view('payment_types.index', compact('paymentTypes'));
+        return view('admin.payment_types.index', compact('paymentTypes'));
     }
 
     public function store(Request $request)

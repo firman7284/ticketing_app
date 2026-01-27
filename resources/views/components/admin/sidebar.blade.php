@@ -51,6 +51,18 @@
                 </a>
             </li>
 
+            <!-- Manajemen Tipe Pembayaran-->
+            <li class="{{ request()->routeIs('admin.payment_types.*') ? 'bg-gray-200 rounded-lg' : '' }}">
+                <a href="{{ route('admin.payment_types.index') }}" class="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="History">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="5" width="20" height="14" rx="2" ry="2" />
+                        <line x1="2" y1="10" x2="22" y2="10" />
+                    </svg>
+                    <span class="is-drawer-close:hidden">Manajemen Tipe Pembayaran</span>
+                </a>
+            </li>
+
         <!-- logout -->
         <div class="w-full p-4">
             <form action="{{ route('logout') }}" method="POST">
